@@ -11,13 +11,13 @@ class DesktopNetworkManager : NetworkManager {
     private val settings: Settings by lazy { createDesktopSettings() }
     private val networkManager by lazy { DefaultNetworkManager(settings) }
 
-    override suspend fun getBaseUrl(): String = networkManager.getBaseUrl()
+    override fun getBaseUrl(): String = networkManager.getBaseUrl()
 
-    override suspend fun setBaseUrl(newBaseUrl: String) = networkManager.setBaseUrl(newBaseUrl)
+    override fun setBaseUrl(newBaseUrl: String) = networkManager.setBaseUrl(newBaseUrl)
 
-    override suspend fun getIsDarkMode(): Boolean? = networkManager.getIsDarkMode()
+    override fun getIsDarkMode(): Boolean? = networkManager.getIsDarkMode()
 
-    override suspend fun setIsDarkMode(isDarkMode: Boolean?) = networkManager.setIsDarkMode(isDarkMode)
+    override fun setIsDarkMode(isDarkMode: Boolean?) = networkManager.setIsDarkMode(isDarkMode)
 
     override val isDarkModeFlow: StateFlow<Boolean?>
         get() = networkManager.isDarkModeFlow

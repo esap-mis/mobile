@@ -35,8 +35,7 @@ import javavlsu.kb.esap.esapmobile.presentation.theme.Gray40
 import javavlsu.kb.esap.esapmobile.presentation.theme.Green80
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import kotlinx.datetime.LocalDate
 
 @Composable
 fun ConfirmationScreen(
@@ -163,9 +162,9 @@ fun DoctorDetails(
         }
     }
     HorizontalDivider(modifier = Modifier.padding(vertical = 16.dp))
-    val parsedAppointmentDate = LocalDate.parse(appointmentDate, DateTimeFormatter.ofPattern("yyyy-MM-dd"))
+    val parsedAppointmentDate = LocalDate.parse(appointmentDate)
     DetailRow(
-        text = "${parsedAppointmentDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))} в $appointmentTime",
+        text = "${parsedAppointmentDate.dayOfMonth.toString().padStart(2, '0')}.${parsedAppointmentDate.monthNumber.toString().padStart(2, '0')}.${parsedAppointmentDate.year} в $appointmentTime",
         label = stringResource(Res.string.appointment_date_time)
     )
     DetailRow(

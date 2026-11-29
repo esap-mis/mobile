@@ -2,33 +2,36 @@ package javavlsu.kb.esap.esapmobile.presentation.data
 
 import javavlsu.kb.esap.esapmobile.core.domain.model.response.AppointmentResponse
 import javavlsu.kb.esap.esapmobile.core.domain.model.response.ScheduleResponse
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
+import kotlinx.datetime.LocalTime
+
+private const val SLOT_DURATION_MINUTES = 30
 
 data class TimeSlot(
     val startTime: LocalTime,
     val endTime: LocalTime
 )
 
+private fun LocalTime.toTotalMinutes(): Int = hour * 60 + minute
+
+private fun Int.toLocalTime(): LocalTime = LocalTime(hour = this / 60, minute = this % 60)
+
 fun calculateAvailableTimeSlots(
     doctorSchedules: List<ScheduleResponse>,
     doctorAppointments: List<AppointmentResponse>
 ): List<TimeSlot> {
     val timeSlots = mutableListOf<TimeSlot>()
-    val intervalDuration = 30
-    val formatter = DateTimeFormatter.ofPattern("HH:mm:ss")
 
     for (schedule in doctorSchedules) {
-        val startTime = LocalTime.parse(schedule.startDoctorAppointment, formatter)
-        val endTime = LocalTime.parse(schedule.endDoctorAppointment, formatter)
+        val startMinutes = LocalTime.parse(schedule.startDoctorAppointment).toTotalMinutes()
+        val endMinutes = LocalTime.parse(schedule.endDoctorAppointment).toTotalMinutes()
 
-        var currentTime = startTime
-        while (currentTime.plusMinutes(intervalDuration.toLong()) <= endTime) {
+        var currentMinutes = startMinutes
+        while (currentMinutes + SLOT_DURATION_MINUTES <= endMinutes) {
             val timeSlot = TimeSlot(
-                startTime = currentTime,
-                endTime = currentTime.plusMinutes(intervalDuration.toLong())
+                startTime = currentMinutes.toLocalTime(),
+                endTime = (currentMinutes + SLOT_DURATION_MINUTES).toLocalTime()
             )
-            currentTime = currentTime.plusMinutes(intervalDuration.toLong())
+            currentMinutes += SLOT_DURATION_MINUTES
 
             if (!isTimeSlotBooked(timeSlot, doctorAppointments)) {
                 timeSlots.add(timeSlot)
@@ -40,13 +43,12 @@ fun calculateAvailableTimeSlots(
 }
 
 fun isTimeSlotBooked(timeSlot: TimeSlot, doctorAppointments: List<AppointmentResponse>): Boolean {
-    for (appointment in doctorAppointments) {
-        val appointmentStartTime = LocalTime.parse(appointment.startAppointments)
-        val appointmentEndTime = LocalTime.parse(appointment.endAppointments)
+    val slotStart = timeSlot.startTime.toTotalMinutes()
+    val slotEnd = timeSlot.endTime.toTotalMinutes()
 
-        if (appointmentStartTime < timeSlot.endTime && appointmentEndTime > timeSlot.startTime) {
-            return true
-        }
+    return doctorAppointments.any { appointment ->
+        val appointmentStart = LocalTime.parse(appointment.startAppointments).toTotalMinutes()
+        val appointmentEnd = LocalTime.parse(appointment.endAppointments).toTotalMinutes()
+        appointmentStart < slotEnd && appointmentEnd > slotStart
     }
-    return false
 }

@@ -1,7 +1,6 @@
 package javavlsu.kb.esap.esapmobile.presentation.data
 
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import kotlinx.datetime.LocalDate
 
 data class CalendarUiModel(
     val selectedDate: Date,
@@ -16,6 +15,6 @@ data class CalendarUiModel(
         val isSelected: Boolean,
         val isToday: Boolean
     ) {
-        val day: String = date.format(DateTimeFormatter.ofPattern("E"))
+        val day: String = date.dayOfWeek.name.take(3)
     }
 }

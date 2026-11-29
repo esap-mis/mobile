@@ -3,7 +3,6 @@ package javavlsu.kb.esap.esapmobile.core.domain.network
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.ktor.client.*
 import io.ktor.client.call.*
-import io.ktor.client.engine.cio.*
 import io.ktor.client.plugins.*
 import io.ktor.client.plugins.auth.*
 import io.ktor.client.plugins.auth.providers.*
@@ -14,9 +13,7 @@ import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import javavlsu.kb.esap.esapmobile.core.domain.model.response.AuthResponse
 import javavlsu.kb.esap.esapmobile.core.domain.network.plugin.UserAgentInterceptorPlugin
-import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
-import java.util.concurrent.TimeUnit
 
 class NetworkClient(
     private val networkManager: NetworkManager,
@@ -33,7 +30,7 @@ class NetworkClient(
     }
 
     fun createAuthHttpClient(): HttpClient {
-        return HttpClient(CIO) {
+        return HttpClient(httpClientEngine()) {
             install(ContentNegotiation) {
                 json(json)
             }
@@ -44,23 +41,22 @@ class NetworkClient(
             }
 
             install(HttpTimeout) {
-                connectTimeoutMillis = TimeUnit.SECONDS.toMillis(10)
-                requestTimeoutMillis = TimeUnit.SECONDS.toMillis(30)
-                socketTimeoutMillis = TimeUnit.SECONDS.toMillis(30)
+                connectTimeoutMillis = 10_000L
+                requestTimeoutMillis = 30_000L
+                socketTimeoutMillis = 30_000L
             }
 
             install(UserAgentInterceptorPlugin)
 
             defaultRequest {
                 header(HttpHeaders.ContentType, ContentType.Application.Json)
-                val currentBaseUrl = runBlocking { networkManager.getBaseUrl() }
-                url(currentBaseUrl)
+                url(networkManager.getBaseUrl())
             }
         }
     }
 
     fun createMainHttpClient(): HttpClient {
-        return HttpClient(CIO) {
+        return HttpClient(httpClientEngine()) {
             install(ContentNegotiation) {
                 json(json)
             }
@@ -71,9 +67,9 @@ class NetworkClient(
             }
 
             install(HttpTimeout) {
-                connectTimeoutMillis = TimeUnit.SECONDS.toMillis(10)
-                requestTimeoutMillis = TimeUnit.SECONDS.toMillis(30)
-                socketTimeoutMillis = TimeUnit.SECONDS.toMillis(30)
+                connectTimeoutMillis = 10_000L
+                requestTimeoutMillis = 30_000L
+                socketTimeoutMillis = 30_000L
             }
 
             install(Auth) {
@@ -113,8 +109,7 @@ class NetworkClient(
 
             defaultRequest {
                 header(HttpHeaders.ContentType, ContentType.Application.Json)
-                val currentBaseUrl = runBlocking { networkManager.getBaseUrl() }
-                url(currentBaseUrl)
+                url(networkManager.getBaseUrl())
             }
         }
     }

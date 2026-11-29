@@ -31,8 +31,7 @@ import javavlsu.kb.esap.esapmobile.presentation.component.ResponseDialog
 import javavlsu.kb.esap.esapmobile.presentation.theme.Gray40
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import kotlinx.datetime.LocalDate
 
 @Composable
 fun ReportsScreen(
@@ -158,9 +157,9 @@ fun DisplayMedicalRecord(
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
-            val parsedDate = LocalDate.parse(medicalRecord.date, DateTimeFormatter.ofPattern("yyyy-MM-dd"))
+            val parsedDate = LocalDate.parse(medicalRecord.date)
             Text(
-                text = parsedDate.format(DateTimeFormatter.ofPattern("dd MMMM")),
+                text = "${parsedDate.dayOfMonth.toString().padStart(2, '0')} ${parsedDate.month.name.lowercase().replaceFirstChar { it.uppercase() }}",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 16.sp,
                 modifier = Modifier.padding(8.dp)

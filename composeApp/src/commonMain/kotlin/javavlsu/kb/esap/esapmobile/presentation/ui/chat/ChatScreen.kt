@@ -24,7 +24,7 @@ import javavlsu.kb.esap.esapmobile.presentation.component.chat.ReceiverMessageIt
 import javavlsu.kb.esap.esapmobile.presentation.component.chat.ToolbarMessage
 import javavlsu.kb.esap.esapmobile.presentation.component.chat.WriteMessageCard
 import org.koin.compose.koinInject
-import java.util.UUID
+import kotlin.random.Random
 
 @Composable
 fun ChatScreen(
@@ -34,7 +34,7 @@ fun ChatScreen(
     var responseMessage by remember { mutableStateOf("") }
     var showDialog by remember { mutableStateOf(false) }
     val (input, setInput) = remember { mutableStateOf("") }
-    val sessionId by remember { mutableStateOf(UUID.randomUUID().toString()) }
+    val sessionId by remember { mutableStateOf("msg_${Random.nextLong().toString(36)}") }
     val lazyListState = rememberLazyListState()
 
     fun sendMessage(message: String) {

@@ -11,7 +11,7 @@ import javavlsu.kb.esap.esapmobile.core.domain.model.response.AppointmentRespons
 import javavlsu.kb.esap.esapmobile.core.domain.model.response.DoctorResponse
 import javavlsu.kb.esap.esapmobile.core.domain.model.response.MedicalCardResponse
 import javavlsu.kb.esap.esapmobile.core.domain.model.response.PatientResponse
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
 
 interface MainApiService {
     suspend fun getDoctor(): ApiResponse<DoctorResponse>

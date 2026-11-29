@@ -13,7 +13,7 @@ import javavlsu.kb.esap.esapmobile.core.domain.model.response.PatientResponse
 import javavlsu.kb.esap.esapmobile.presentation.util.DoctorsPagingSource
 import javavlsu.kb.esap.esapmobile.presentation.util.PatientsPagingSource
 import kotlinx.coroutines.flow.Flow
-import java.time.LocalDate
+import kotlinx.datetime.LocalDate
 
 class MainRepository(
     private val mainApiService: MainApiService,

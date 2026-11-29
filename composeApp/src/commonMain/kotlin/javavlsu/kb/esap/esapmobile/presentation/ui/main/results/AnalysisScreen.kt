@@ -30,8 +30,7 @@ import javavlsu.kb.esap.esapmobile.presentation.component.ResponseDialog
 import javavlsu.kb.esap.esapmobile.presentation.theme.*
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import java.time.LocalDateTime
-import java.time.format.DateTimeFormatter
+import kotlinx.datetime.LocalDateTime
 
 @Composable
 fun AnalysisScreen(
@@ -208,9 +207,9 @@ fun AnalysisCard(analysis: AnalysisResponse) {
                         .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                 ) {
-                    val parsedDate = LocalDateTime.parse(analysis.date, DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss"))
+                    val parsedDate = LocalDateTime.parse(analysis.date)
                     Text(
-                        text = "${parsedDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))} в ${parsedDate.format(DateTimeFormatter.ofPattern("HH:mm"))}",
+                        text = "${parsedDate.dayOfMonth.toString().padStart(2, '0')}.${parsedDate.monthNumber.toString().padStart(2, '0')}.${parsedDate.year} в ${parsedDate.hour.toString().padStart(2, '0')}:${parsedDate.minute.toString().padStart(2, '0')}",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.W500,

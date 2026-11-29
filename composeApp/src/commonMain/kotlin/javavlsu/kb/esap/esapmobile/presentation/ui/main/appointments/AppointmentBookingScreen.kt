@@ -39,8 +39,7 @@ import javavlsu.kb.esap.esapmobile.presentation.theme.Gray40
 import javavlsu.kb.esap.esapmobile.presentation.theme.NightBlue
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import kotlinx.datetime.LocalDate
 
 @Composable
 fun AppointmentBookingScreen(
@@ -248,7 +247,7 @@ fun TimeSlotCard(
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = timeSlot.startTime.format(DateTimeFormatter.ofPattern("HH:mm")),
+                text = "${timeSlot.startTime.hour.toString().padStart(2, '0')}:${timeSlot.startTime.minute.toString().padStart(2, '0')}",
                 color = Color.Gray,
                 fontWeight = FontWeight.W500,
                 fontSize = 14.sp,

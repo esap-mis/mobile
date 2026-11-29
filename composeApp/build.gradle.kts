@@ -1,8 +1,6 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
-import com.android.builder.model.v2.dsl.SigningConfig
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import java.io.ByteArrayOutputStream
 
 plugins {
     alias(libs.plugins.kotlinMultiplatform)
@@ -32,6 +30,11 @@ kotlin {
 
     jvm()
 
+    js {
+        browser()
+        binaries.executable()
+    }
+
     sourceSets {
         androidMain.dependencies {
             implementation(compose.preview)
@@ -59,6 +62,9 @@ kotlin {
 
             // Slf4j
             implementation(libs.slf4j.android)
+
+            // Ktor engine (JVM)
+            implementation(libs.ktor.client.cio)
         }
         commonMain.dependencies {
             implementation(compose.runtime)
@@ -84,7 +90,6 @@ kotlin {
 
             // Ktor
             implementation(libs.ktor.client.core)
-            implementation(libs.ktor.client.cio)
             implementation(libs.ktor.client.logging)
             implementation(libs.ktor.client.auth)
             implementation(libs.ktor.client.content.negotiation)
@@ -97,6 +102,9 @@ kotlin {
             implementation(libs.multiplatform.settings)
             implementation(libs.multiplatform.settings.coroutines)
 
+            // DateTime
+            implementation(libs.kotlinx.datetime)
+
             implementation(libs.kotlin.logging)
         }
         commonTest.dependencies {
@@ -107,6 +115,12 @@ kotlin {
             implementation(libs.kotlinx.coroutinesSwing)
 
             implementation(libs.logback.classic)
+
+            // Ktor engine (JVM)
+            implementation(libs.ktor.client.cio)
+        }
+        jsMain.dependencies {
+            implementation(libs.ktor.client.js)
         }
     }
 }

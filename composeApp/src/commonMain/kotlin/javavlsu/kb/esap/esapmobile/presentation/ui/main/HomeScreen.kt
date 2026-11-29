@@ -35,10 +35,8 @@ import javavlsu.kb.esap.esapmobile.presentation.theme.Gray40
 import javavlsu.kb.esap.esapmobile.presentation.theme.Green80
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.LocalDateTime
 
 @Composable
 fun HomeScreen(
@@ -280,11 +278,11 @@ fun NextAppointmentCard(
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             contentDescription = null,
                         )
-                        val parsedTime = LocalTime.parse(appointment.startAppointments, DateTimeFormatter.ofPattern("HH:mm:ss"))
-                        val parsedAppointmentDate = LocalDate.parse(appointment.date, DateTimeFormatter.ofPattern("yyyy-MM-dd"))
+                        val timeParts = appointment.startAppointments.split(":")
+                        val timeText = "${timeParts.getOrElse(0) { "" }}:${timeParts.getOrElse(1) { "" }}"
+                        val parsedAppointmentDate = LocalDate.parse(appointment.date)
                         Text(
-                            text = "${parsedAppointmentDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))} в ${parsedTime.format(
-                                DateTimeFormatter.ofPattern("HH:mm"))}",
+                            text = "${parsedAppointmentDate.dayOfMonth.toString().padStart(2, '0')}.${parsedAppointmentDate.monthNumber.toString().padStart(2, '0')}.${parsedAppointmentDate.year} в $timeText",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontSize = 16.sp
                         )
@@ -387,10 +385,9 @@ fun AnalysisCard(
         Column(
             modifier = Modifier.padding(16.dp)
         ) {
-            val parsedDate = LocalDateTime.parse(analysis.date, DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss"))
+            val parsedDate = LocalDateTime.parse(analysis.date)
             Text(
-                text = "${parsedDate.format(DateTimeFormatter.ofPattern("dd MMMM"))} в ${parsedDate.format(
-                    DateTimeFormatter.ofPattern("HH:mm"))}",
+                text = "${parsedDate.dayOfMonth.toString().padStart(2, '0')} ${parsedDate.month.name.lowercase().replaceFirstChar { it.uppercase() }} в ${parsedDate.hour.toString().padStart(2, '0')}:${parsedDate.minute.toString().padStart(2, '0')}",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 16.sp,
                 modifier = Modifier.padding(top = 4.dp)

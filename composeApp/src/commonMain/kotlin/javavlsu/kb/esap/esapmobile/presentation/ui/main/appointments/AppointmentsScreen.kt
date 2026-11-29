@@ -30,9 +30,7 @@ import javavlsu.kb.esap.esapmobile.presentation.component.Header
 import javavlsu.kb.esap.esapmobile.presentation.component.ResponseDialog
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
-import java.time.LocalDate
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
+import kotlinx.datetime.LocalDate
 
 @Composable
 fun AppointmentsScreen(
@@ -286,10 +284,11 @@ fun AppointmentCard(
                         .clip(RoundedCornerShape(10.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                 ) {
-                    val parsedTime = LocalTime.parse(appointment.startAppointments, DateTimeFormatter.ofPattern("HH:mm:ss"))
-                    val parsedAppointmentDate = LocalDate.parse(appointment.date, DateTimeFormatter.ofPattern("yyyy-MM-dd"))
+                    val timeParts = appointment.startAppointments.split(":")
+                    val timeText = "${timeParts.getOrElse(0) { "" }}:${timeParts.getOrElse(1) { "" }}"
+                    val parsedAppointmentDate = LocalDate.parse(appointment.date)
                     Text(
-                        text = "${parsedAppointmentDate.format(DateTimeFormatter.ofPattern("dd.MM.yyyy"))} в ${parsedTime.format(DateTimeFormatter.ofPattern("HH:mm"))}",
+                        text = "${parsedAppointmentDate.dayOfMonth.toString().padStart(2, '0')}.${parsedAppointmentDate.monthNumber.toString().padStart(2, '0')}.${parsedAppointmentDate.year} в $timeText",
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 16.sp,
                         fontWeight = FontWeight.W500,

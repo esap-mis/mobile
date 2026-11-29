@@ -81,6 +81,12 @@ kotlin-logging = { module = "io.github.oshai:kotlin-logging", version.ref = "kot
 multiplatform-settings = { module = "com.russhwolf:multiplatform-settings", version.ref = "multiplatform-settings" }
 multiplatform-settings-coroutines = { module = "com.russhwolf:multiplatform-settings-coroutines", version.ref = "multiplatform-settings" }
 
+ # Ktor Web
+ ktor-client-js = { module = "io.ktor:ktor-client-js", version.ref = "ktor" }
+
+ # DateTime
+ kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version = "0.7.1" }
+
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
 androidLibrary = { id = "com.android.library", version.ref = "agp" }

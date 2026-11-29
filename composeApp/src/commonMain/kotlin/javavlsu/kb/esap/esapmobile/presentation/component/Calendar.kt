@@ -19,9 +19,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import javavlsu.kb.esap.esapmobile.core.data.CalendarViewModel
 import javavlsu.kb.esap.esapmobile.presentation.data.CalendarUiModel
+import kotlinx.datetime.LocalDate
 import org.koin.compose.viewmodel.koinViewModel
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 
 @Composable
 fun Calendar(
@@ -59,9 +58,7 @@ fun Header(
             .fillMaxWidth()
     ) {
         Text(
-            text = data.selectedDate.date.format(
-                DateTimeFormatter.ofPattern("d MMMM yyyy")
-            ),
+            text = "${data.selectedDate.date.dayOfMonth} ${data.selectedDate.date.month.name.lowercase().replaceFirstChar { it.uppercase() }} ${data.selectedDate.date.year}",
             fontSize = 18.sp,
             modifier = Modifier
                 .weight(1f)

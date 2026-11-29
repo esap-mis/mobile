@@ -3,9 +3,10 @@ package javavlsu.kb.esap.esapmobile.core.data
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import javavlsu.kb.esap.esapmobile.core.domain.network.NetworkManager
-import kotlinx.coroutines.Dispatchers
+import javavlsu.kb.esap.esapmobile.core.util.IoDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class SettingsViewModel(
     private val networkManager: NetworkManager
@@ -14,22 +15,20 @@ class SettingsViewModel(
     val isDarkMode = networkManager.isDarkModeFlow
 
     init {
-        viewModelScope.launch(Dispatchers.IO) {
-            val url = networkManager.getBaseUrl()
-            launch(Dispatchers.Main) {
-                baseUrl.value = url
-            }
+        viewModelScope.launch {
+            val url = withContext(IoDispatcher) { networkManager.getBaseUrl() }
+            baseUrl.value = url
         }
     }
 
     fun setBaseUrl(newBaseUrl: String) {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(IoDispatcher) {
             networkManager.setBaseUrl(newBaseUrl)
         }
     }
 
     fun setIsDarkMode(dark: Boolean?) {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(IoDispatcher) {
             networkManager.setIsDarkMode(dark)
         }
     }

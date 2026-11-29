@@ -2,7 +2,7 @@ package javavlsu.kb.esap.esapmobile.core.data
 
 import androidx.lifecycle.viewModelScope
 import javavlsu.kb.esap.esapmobile.core.domain.network.TokenManager
-import kotlinx.coroutines.Dispatchers
+import javavlsu.kb.esap.esapmobile.core.util.IoDispatcher
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 
@@ -19,37 +19,37 @@ class TokenViewModel(
     }
 
     fun saveToken(token: String) {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(IoDispatcher) {
             tokenManager.saveToken(token)
         }
     }
 
     fun saveRefreshToken(token: String) {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(IoDispatcher) {
             tokenManager.saveRefreshToken(token)
         }
     }
 
     fun deleteToken() {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(IoDispatcher) {
             tokenManager.deleteToken()
         }
     }
 
     fun saveRoles(roles: String) {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(IoDispatcher) {
             tokenManager.saveRoles(roles)
         }
     }
 
     fun deleteRoles() {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(IoDispatcher) {
             tokenManager.deleteRoles()
         }
     }
 
     fun logout() {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(IoDispatcher) {
             tokenManager.deleteToken()
             tokenManager.deleteRefreshToken()
             tokenManager.deleteRoles()

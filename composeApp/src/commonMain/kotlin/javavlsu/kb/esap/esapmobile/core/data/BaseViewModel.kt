@@ -45,7 +45,7 @@ open class BaseViewModel : ViewModel() {
                     ApiResponse.Loading -> {}
                 }
             } catch (e: Exception) {
-                _errorMessage.emit(e.localizedMessage ?: "Произошла ошибка! Пожалуйста, попробуйте еще раз.")
+                _errorMessage.emit(e.message ?: "Произошла ошибка! Пожалуйста, попробуйте еще раз.")
             } finally {
                 if (showLoading) {
                     _loading.value = false
@@ -74,10 +74,10 @@ open class BaseViewModel : ViewModel() {
                 }
             } catch (e: Exception) {
                 state.value = ApiResponse.Failure(
-                    errorMessage = e.localizedMessage ?: "Неизвестная ошибка",
+                    errorMessage = e.message ?: "Неизвестная ошибка",
                     code = 400
                 )
-                _errorMessage.emit(e.localizedMessage ?: "Произошла ошибка! Пожалуйста, попробуйте еще раз.")
+                _errorMessage.emit(e.message ?: "Произошла ошибка! Пожалуйста, попробуйте еще раз.")
             }
         }
     }

@@ -10,10 +10,10 @@ import org.koin.core.module.Module
 interface NetworkManager {
     val isDarkModeFlow: StateFlow<Boolean?>
 
-    suspend fun getBaseUrl(): String
-    suspend fun setBaseUrl(newBaseUrl: String)
-    suspend fun getIsDarkMode(): Boolean?
-    suspend fun setIsDarkMode(isDarkMode: Boolean?)
+    fun getBaseUrl(): String
+    fun setBaseUrl(newBaseUrl: String)
+    fun getIsDarkMode(): Boolean?
+    fun setIsDarkMode(isDarkMode: Boolean?)
 
     companion object {
         const val BASE_URL_KEY = "base_url"
@@ -38,23 +38,23 @@ class DefaultNetworkManager(
         private val logger = KotlinLogging.logger {}
     }
 
-    override suspend fun getBaseUrl(): String {
+    override fun getBaseUrl(): String {
         val baseUrl = settings.getStringOrNull(NetworkManager.BASE_URL_KEY)
             ?: initializeDefaultBaseUrl()
         logger.info { "Get base_url: $baseUrl" }
         return baseUrl
     }
 
-    override suspend fun setBaseUrl(newBaseUrl: String) {
+    override fun setBaseUrl(newBaseUrl: String) {
         logger.info { "Saving base_url: $newBaseUrl" }
         settings.putString(NetworkManager.BASE_URL_KEY, newBaseUrl)
     }
 
-    override suspend fun getIsDarkMode(): Boolean? {
+    override fun getIsDarkMode(): Boolean? {
         return settings.getBooleanOrNull(NetworkManager.DARK_MODE_KEY)
     }
 
-    override suspend fun setIsDarkMode(isDarkMode: Boolean?) {
+    override fun setIsDarkMode(isDarkMode: Boolean?) {
         _isDarkModeFlow.value = isDarkMode
         if (isDarkMode == null) {
             settings.remove(NetworkManager.DARK_MODE_KEY)
@@ -63,7 +63,7 @@ class DefaultNetworkManager(
         }
     }
 
-    private suspend fun initializeDefaultBaseUrl(): String {
+    private fun initializeDefaultBaseUrl(): String {
         setBaseUrl(defaultBaseUrl)
         return defaultBaseUrl
     }
